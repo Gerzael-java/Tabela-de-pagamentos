@@ -1,0 +1,28 @@
+.areasTitulo {
+    margin: 5px;
+    padding: 10px;
+    border: 3px solid burlywood;
+    border-radius: 10px;
+    background-color: beige;
+    min-height: 150px;
+}
+
+.areasTitulo h3 {
+    text-align: center;
+}
+
+.areasTitulo ul {
+    list-style: none;
+    padding: 0;
+}
+
+.areasTitulo li {
+    background-color: white;
+    border: 1px solid gray;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
