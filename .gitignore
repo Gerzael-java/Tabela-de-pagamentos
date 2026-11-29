@@ -1,0 +1,26 @@
+# Dependências Node.js
+node_modules/
+
+# Build do Vite
+dist/
+
+# Arquivos temporários do sistema
+.DS_Store
+Thumbs.db
+
+# Android Studio
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+**/.gradle/
+**/build/
+
+# Configurações locais do Android
+android/local.properties
+
+# Compilação Android nativa
+android/.externalNativeBuild/
+android/.cxx/
+android/captures/

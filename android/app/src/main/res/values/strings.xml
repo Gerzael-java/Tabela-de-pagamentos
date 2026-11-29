@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Meus Pagamentos</string>
+    <string name="title_activity_main">Meus Pagamentos</string>
+    <string name="package_name">br.com.tabelapagamentos.app</string>
+    <string name="custom_url_scheme">br.com.tabelapagamentos.app</string>
+</resources>

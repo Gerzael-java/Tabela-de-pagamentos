@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Controle de pagamentos</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ORGANIZAÇÃO FINANCEIRA</p>
+        <h1>Meus pagamentos</h1>
+        <p class="subtitle">Acompanhe seus compromissos em um só lugar.</p>
+      </div>
+      <div class="date-chip" id="dataAtual"></div>
+    </header>
+
+    <section class="summary-grid" aria-label="Resumo dos pagamentos">
+      <article class="summary-card summary-total">
+        <span class="summary-label">Total cadastrado</span>
+        <strong id="totalCadastrado">R$ 0,00</strong>
+        <span class="summary-note">Todos os pagamentos</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Pendentes</span>
+        <strong id="totalPendente">R$ 0,00</strong>
+        <span class="summary-note" id="qtdPendente">0 pagamentos</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Pagos</span>
+        <strong id="totalPago">R$ 0,00</strong>
+        <span class="summary-note" id="qtdPago">0 pagamentos</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Vencidos</span>
+        <strong id="totalVencido">R$ 0,00</strong>
+        <span class="summary-note" id="qtdVencido">0 pagamentos</span>
+      </article>
+    </section>
+
+    <section class="content-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SEU CONTROLE</p>
+          <h2>Pagamentos</h2>
+        </div>
+        <button class="button button-primary" id="abrirFormulario" type="button">
+          <span aria-hidden="true">＋</span> Adicionar
+        </button>
+      </div>
+
+      <form id="formPagamento" class="payment-form hidden">
+        <div class="form-heading">
+          <div>
+            <h3 id="tituloFormulario">Novo pagamento</h3>
+            <p>Preencha os dados abaixo.</p>
+          </div>
+          <button type="button" class="icon-button" id="fecharFormulario" aria-label="Fechar">×</button>
+        </div>
+        <input type="hidden" id="pagamentoId">
+        <div class="form-grid">
+          <label class="field field-wide">
+            <span>Descrição</span>
+            <input type="text" id="descricao" placeholder="Ex.: Internet, energia..." maxlength="80" required>
+          </label>
+          <label class="field">
+            <span>Valor (R$)</span>
+            <input type="number" id="valor" placeholder="0,00" min="0.01" step="0.01" required>
+          </label>
+          <label class="field">
+            <span>Vencimento</span>
+            <input type="date" id="vencimento" required>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select id="status">
+              <option value="pendente">Pendente</option>
+              <option value="pago">Pago</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="button button-quiet" type="button" id="cancelarFormulario">Cancelar</button>
+          <button class="button button-primary" type="submit" id="salvarPagamento">Salvar pagamento</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar pagamentos">
+          <button class="filter-tab active" data-filtro="todos" type="button">Todos</button>
+          <button class="filter-tab" data-filtro="pendente" type="button">Pendentes</button>
+          <button class="filter-tab" data-filtro="vencido" type="button">Vencidos</button>
+          <button class="filter-tab" data-filtro="pago" type="button">Pagos</button>
+        </div>
+        <input class="search-input" id="busca" type="search" placeholder="Buscar pagamento..." aria-label="Buscar pagamento">
+      </div>
+
+      <div id="listaPagamentos" class="payment-list" aria-live="polite">
+        <div class="empty-state">
+          <span class="empty-icon">▤</span>
+          <strong>Nenhum pagamento cadastrado</strong>
+          <p>Use “Adicionar” para incluir seu primeiro pagamento.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Seus dados ficam armazenados neste dispositivo.</span>
+      <span id="estadoArmazenamento">Preparando armazenamento...</span>
+    </footer>
+    <div id="mensagem" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="/js/scripts.js"></script>
+</body>
+</html>
