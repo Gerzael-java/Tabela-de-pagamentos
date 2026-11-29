@@ -1,3 +1,4 @@
+
 import { Capacitor } from "@capacitor/core";
 import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
 
@@ -7,14 +8,21 @@ const CHAVE_WEB = "pagamentos";
 class PagamentoRepository {
   async buscarTodos() {
     if (Capacitor.isNativePlatform()) {
-      const resultado = await Filesystem.exists({
-        path: ARQUIVO,
-        directory: Directory.Data
-      });
+      try {
+        // Verifica se o arquivo já existe no armazenamento privado.
+        await Filesystem.stat({
+          path: ARQUIVO,
+          directory: Directory.Data
+        });
+      } catch (erro) {
+        // Se o arquivo ainda não existe, cria um arquivo vazio.
+        if (erro?.code === "OS-PLUG-FILE-0008") {
+          await this.salvarTodos([]);
+          return [];
+        }
 
-      if (!resultado.exists) {
-        await this.salvarTodos([]);
-        return [];
+        // Outros erros precisam ser informados, não ignorados.
+        throw erro;
       }
 
       const arquivo = await Filesystem.readFile({
@@ -23,7 +31,13 @@ class PagamentoRepository {
         encoding: Encoding.UTF8
       });
 
-      return JSON.parse(arquivo.data || "[]");
+      const pagamentos = JSON.parse(arquivo.data || "[]");
+
+      if (!Array.isArray(pagamentos)) {
+        throw new Error("O arquivo de pagamentos possui formato inválido.");
+      }
+
+      return pagamentos;
     }
 
     return JSON.parse(localStorage.getItem(CHAVE_WEB) || "[]");
@@ -37,7 +51,8 @@ class PagamentoRepository {
         path: ARQUIVO,
         data: json,
         directory: Directory.Data,
-        encoding: Encoding.UTF8
+        encoding: Encoding.UTF8,
+        recursive: true
       });
     } else {
       localStorage.setItem(CHAVE_WEB, json);
@@ -46,6 +61,7 @@ class PagamentoRepository {
 
   async adicionar(dados) {
     const pagamentos = await this.buscarTodos();
+
     const pagamento = {
       id: crypto.randomUUID(),
       descricao: dados.descricao.trim(),
@@ -57,6 +73,7 @@ class PagamentoRepository {
 
     pagamentos.push(pagamento);
     await this.salvarTodos(pagamentos);
+
     return pagamento;
   }
 
@@ -64,7 +81,9 @@ class PagamentoRepository {
     const pagamentos = await this.buscarTodos();
     const indice = pagamentos.findIndex(item => item.id === id);
 
-    if (indice < 0) throw new Error("Pagamento não encontrado.");
+    if (indice < 0) {
+      throw new Error("Pagamento não encontrado.");
+    }
 
     pagamentos[indice] = {
       ...pagamentos[indice],
@@ -75,12 +94,16 @@ class PagamentoRepository {
     };
 
     await this.salvarTodos(pagamentos);
+
     return pagamentos[indice];
   }
 
   async excluir(id) {
     const pagamentos = await this.buscarTodos();
-    await this.salvarTodos(pagamentos.filter(item => item.id !== id));
+
+    await this.salvarTodos(
+      pagamentos.filter(item => item.id !== id)
+    );
   }
 }
 
