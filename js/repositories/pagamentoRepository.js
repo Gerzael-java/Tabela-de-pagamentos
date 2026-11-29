@@ -1,90 +1,53 @@
+import { criarArmazenamento } from "./storage.js";
 
-import { Capacitor } from "@capacitor/core";
-import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
-
-const ARQUIVO = "pagamentos.json";
-const CHAVE_WEB = "pagamentos";
+const armazenamento = criarArmazenamento("pagamentos.json", "pagamentos");
 
 class PagamentoRepository {
   async buscarTodos() {
-    if (Capacitor.isNativePlatform()) {
-      try {
-        // Verifica se o arquivo já existe no armazenamento privado.
-        await Filesystem.stat({
-          path: ARQUIVO,
-          directory: Directory.Data
-        });
-      } catch (erro) {
-        // Se o arquivo ainda não existe, cria um arquivo vazio.
-        if (erro?.code === "OS-PLUG-FILE-0008") {
-          await this.salvarTodos([]);
-          return [];
-        }
-
-        // Outros erros precisam ser informados, não ignorados.
-        throw erro;
-      }
-
-      const arquivo = await Filesystem.readFile({
-        path: ARQUIVO,
-        directory: Directory.Data,
-        encoding: Encoding.UTF8
-      });
-
-      const pagamentos = JSON.parse(arquivo.data || "[]");
-
-      if (!Array.isArray(pagamentos)) {
-        throw new Error("O arquivo de pagamentos possui formato inválido.");
-      }
-
-      return pagamentos;
-    }
-
-    return JSON.parse(localStorage.getItem(CHAVE_WEB) || "[]");
+    return armazenamento.ler();
   }
 
   async salvarTodos(pagamentos) {
-    const json = JSON.stringify(pagamentos, null, 2);
-
-    if (Capacitor.isNativePlatform()) {
-      await Filesystem.writeFile({
-        path: ARQUIVO,
-        data: json,
-        directory: Directory.Data,
-        encoding: Encoding.UTF8,
-        recursive: true
-      });
-    } else {
-      localStorage.setItem(CHAVE_WEB, json);
-    }
+    return armazenamento.gravar(pagamentos);
   }
 
   async adicionar(dados) {
     const pagamentos = await this.buscarTodos();
-
     const pagamento = {
       id: crypto.randomUUID(),
       descricao: dados.descricao.trim(),
       valor: Number(dados.valor),
       vencimento: dados.vencimento,
-      status: dados.status,
+      status: dados.status || "pendente",
+      groupId: dados.groupId || null,
+      tipo: dados.groupId ? "compromisso" : "avulso",
       criadoEm: new Date().toISOString()
     };
-
     pagamentos.push(pagamento);
     await this.salvarTodos(pagamentos);
-
     return pagamento;
+  }
+
+  async adicionarEmLote(lista) {
+    const pagamentos = await this.buscarTodos();
+    const novos = lista.map(dados => ({
+      id: crypto.randomUUID(),
+      descricao: dados.descricao.trim(),
+      valor: Number(dados.valor),
+      vencimento: dados.vencimento,
+      status: "pendente",
+      groupId: dados.groupId,
+      tipo: "compromisso",
+      criadoEm: new Date().toISOString()
+    }));
+    await this.salvarTodos([...pagamentos, ...novos]);
+    return novos;
   }
 
   async atualizar(id, dados) {
     const pagamentos = await this.buscarTodos();
     const indice = pagamentos.findIndex(item => item.id === id);
-
-    if (indice < 0) {
-      throw new Error("Pagamento não encontrado.");
-    }
-
+    if (indice < 0) throw new Error("Pagamento não encontrado.");
     pagamentos[indice] = {
       ...pagamentos[indice],
       descricao: dados.descricao.trim(),
@@ -92,18 +55,13 @@ class PagamentoRepository {
       vencimento: dados.vencimento,
       status: dados.status
     };
-
     await this.salvarTodos(pagamentos);
-
     return pagamentos[indice];
   }
 
   async excluir(id) {
     const pagamentos = await this.buscarTodos();
-
-    await this.salvarTodos(
-      pagamentos.filter(item => item.id !== id)
-    );
+    await this.salvarTodos(pagamentos.filter(item => item.id !== id));
   }
 }
 
