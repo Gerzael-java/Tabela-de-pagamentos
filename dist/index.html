@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Meus Pagamentos</title>
+  <script type="module" crossorigin src="/assets/index-C30r8htd.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-8fX8yIqy.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ORGANIZAÇÃO FINANCEIRA</p>
+        <h1>Meus pagamentos</h1>
+        <p class="subtitle">Seus compromissos e despesas em um só lugar.</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="date-chip" id="dataAtual"></div>
+        <button class="menu-toggle" id="abrirMenu" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+    <div class="menu-backdrop hidden" id="menuBackdrop"></div>
+    <aside class="app-menu" id="menuPrincipal" aria-label="Navegação principal" aria-hidden="true">
+      <div class="menu-heading"><strong>Menu</strong><button class="icon-button" id="fecharMenu" type="button" aria-label="Fechar menu">×</button></div>
+      <button class="menu-link active" type="button" data-page="cofre">Visão geral</button>
+      <button class="menu-link" type="button" data-page="meu-cofre">Meu cofre</button>
+      <button class="menu-link" type="button" data-page="simulacao">Simulação</button>
+      <button class="menu-link" type="button" data-page="relatorios">Relatórios</button>
+      <button class="menu-link" type="button" data-page="configuracoes">Configurações</button>
+    </aside>
+
+    <section id="paginaCofre" class="page-section">
+    <section class="summary-grid" aria-label="Resumo financeiro">
+      <article class="summary-card summary-total">
+        <span class="summary-label">Total registrado</span>
+        <strong id="totalGeral">R$ 0,00</strong>
+        <span class="summary-note">Pagamentos e despesas</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">A pagar</span>
+        <strong id="totalPendente">R$ 0,00</strong>
+        <span class="summary-note" id="qtdPendente">0 registros</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Pagos</span>
+        <strong id="totalPago">R$ 0,00</strong>
+        <span class="summary-note" id="qtdPago">0 registros</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Despesas do mês</span>
+        <strong id="totalDespesas">R$ 0,00</strong>
+        <span class="summary-note">Cotidiano</span>
+      </article>
+    </section>
+    <section class="dashboard-insights">
+      <div class="insight-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Visão do seu dinheiro</h2><p class="section-description">Indicadores rápidos para entender entradas, saídas e compromissos.</p></div><button class="button button-quiet" type="button" data-page="relatorios">Ver relatórios</button></div>
+      <div class="insight-grid">
+        <article class="insight-card"><span>Entradas recebidas</span><strong id="dashEntradas">R$ 0,00</strong><small>Dinheiro que já entrou</small></article>
+        <article class="insight-card"><span>Saídas pagas</span><strong id="dashSaidas">R$ 0,00</strong><small>Pagamentos e despesas quitados</small></article>
+        <article class="insight-card"><span>Próximos vencimentos</span><strong id="dashProximos">R$ 0,00</strong><small id="dashQtdProximos">Próximos 7 dias</small></article>
+        <article class="insight-card"><span>Entradas previstas</span><strong id="dashPrevistas">R$ 0,00</strong><small>Recebimentos futuros cadastrados</small></article>
+      </div>
+      <div class="dashboard-lower"><article class="mini-panel"><h3>Próximos compromissos</h3><div id="dashListaVencimentos" class="compact-list"></div></article><article class="mini-panel"><h3>Resumo do mês</h3><div id="dashResumoMes" class="month-summary"></div></article></div>
+    </section>
+
+
+    <nav class="main-tabs" aria-label="Áreas financeiras">
+      <button class="main-tab" data-area="compromissos" type="button" aria-expanded="false">Compromissos</button>
+      <button class="main-tab" data-area="avulsos" type="button" aria-expanded="false">Pagamentos avulsos</button>
+      <button class="main-tab" data-area="cotidiano" type="button" aria-expanded="false">Despesas do cotidiano</button>
+    </nav>
+
+    <section class="content-card area-panel hidden" id="areaCompromissos">
+      <div class="section-heading">
+        <div><p class="eyebrow">PAGAMENTOS ORGANIZADOS</p><h2>Meus compromissos</h2></div>
+        <button class="button button-primary" id="abrirGrupo" type="button"><span>＋</span> Novo grupo</button>
+      </div>
+
+      <form id="formGrupo" class="payment-form hidden">
+        <div class="form-heading"><div><h3 id="tituloGrupo">Novo compromisso</h3><p>Crie um grupo para reunir pagamentos relacionados.</p></div><button type="button" class="icon-button" id="fecharGrupo" aria-label="Fechar">×</button></div>
+        <input type="hidden" id="grupoId">
+        <div class="form-grid one-column">
+          <label class="field field-wide"><span>Nome do compromisso</span><input id="nomeGrupo" maxlength="80" placeholder="Ex.: Carro - Civic" required></label>
+        </div>
+        <div class="form-actions"><button class="button button-quiet" type="button" id="cancelarGrupo">Cancelar</button><button class="button button-primary" type="submit">Salvar grupo</button></div>
+      </form>
+
+      <div id="listaGrupos" class="group-grid"></div>
+
+      <section id="painelGrupo" class="subpanel hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">ACOMPANHAMENTO DO GRUPO</p><h2 id="tituloPainelGrupo">Acompanhar</h2></div>
+          <button class="button button-quiet" id="voltarGrupos" type="button">← Grupos</button>
+        </div>
+        <div class="group-toolbar">
+          <div id="resumoGrupo" class="muted"></div>
+          <div class="action-row">
+            <button class="button button-quiet" id="abrirPagamentoGrupo" type="button">＋ Pagamento</button>
+            <button class="button button-primary" id="abrirMassa" type="button">＋ Cadastro em massa</button>
+          </div>
+        </div>
+        <div class="filter-tabs" id="filtrosGrupo">
+          <button class="filter-tab active" data-filtro-grupo="todos" type="button">Todos</button>
+          <button class="filter-tab" data-filtro-grupo="pendente" type="button">Pendentes</button>
+          <button class="filter-tab" data-filtro-grupo="vencido" type="button">Vencidos</button>
+          <button class="filter-tab" data-filtro-grupo="pago" type="button">Pagos</button>
+        </div>
+        <div id="listaPagamentosGrupo" class="payment-list"></div>
+      </section>
+    </section>
+
+    <section class="content-card area-panel hidden" id="areaAvulsos">
+      <div class="section-heading">
+        <div><p class="eyebrow">SEM VÍNCULO COM GRUPOS</p><h2>Pagamentos avulsos</h2></div>
+        <button class="button button-primary" id="abrirAvulso" type="button"><span>＋</span> Adicionar</button>
+      </div>
+      <p class="section-description">Contas, compras ou compromissos que não precisam fazer parte de um grupo.</p>
+      <form id="formAvulso" class="payment-form hidden">
+        <div class="form-heading"><div><h3 id="tituloAvulso">Novo pagamento</h3><p>Preencha os dados do pagamento.</p></div><button type="button" class="icon-button" id="fecharAvulso" aria-label="Fechar">×</button></div>
+        <div class="scan-actions"><button class="button button-quiet" type="button" data-abrir-leitor="avulso">▦ Ler QR Code / código de barras</button><small>Use a câmera para tentar reconhecer os dados do boleto ou Pix.</small></div>
+        <input type="hidden" id="avulsoId">
+        <div class="form-grid">
+          <label class="field field-wide"><span>Descrição</span><input id="avulsoDescricao" maxlength="80" required></label>
+          <label class="field"><span>Valor (R$)</span><input id="avulsoValor" type="number" min="0.01" step="0.01" required></label>
+          <label class="field"><span>Vencimento</span><input id="avulsoVencimento" type="date" required></label>
+          <label class="field"><span>Status</span><select id="avulsoStatus"><option value="pendente">Pendente</option><option value="pago">Pago</option></select></label>
+        </div>
+        <label class="field field-wide code-field"><span>Código Pix / código de barras (opcional)</span><input id="avulsoCodigo" maxlength="300" placeholder="O código lido ficará salvo aqui"></label>
+        <div class="form-actions"><button class="button button-quiet" type="button" id="cancelarAvulso">Cancelar</button><button class="button button-primary" type="submit">Salvar pagamento</button></div>
+      </form>
+      <div class="toolbar"><div class="filter-tabs" id="filtrosAvulsos"><button class="filter-tab active" data-filtro-avulso="todos" type="button">Todos</button><button class="filter-tab" data-filtro-avulso="pendente" type="button">Pendentes</button><button class="filter-tab" data-filtro-avulso="vencido" type="button">Vencidos</button><button class="filter-tab" data-filtro-avulso="pago" type="button">Pagos</button></div><input class="search-input" id="buscaAvulso" type="search" placeholder="Buscar pagamento..."></div>
+      <div id="listaAvulsos" class="payment-list"></div>
+    </section>
+
+    <section class="content-card area-panel hidden" id="areaCotidiano">
+      <div class="section-heading">
+        <div><p class="eyebrow">GASTOS DO DIA A DIA</p><h2>Despesas do cotidiano</h2></div>
+        <button class="button button-primary" id="abrirDespesa" type="button"><span>＋</span> Registrar gasto</button>
+      </div>
+      <form id="formDespesa" class="payment-form hidden">
+        <div class="form-heading"><div><h3 id="tituloDespesa">Nova despesa</h3><p>Registre cada gasto para manter seu histórico.</p></div><button type="button" class="icon-button" id="fecharDespesa" aria-label="Fechar">×</button></div>
+        <input type="hidden" id="despesaId">
+        <div class="form-grid">
+          <label class="field field-wide"><span>Descrição</span><input id="despesaDescricao" maxlength="80" placeholder="Ex.: Passagem de ônibus" required></label>
+          <label class="field"><span>Valor (R$)</span><input id="despesaValor" type="number" min="0.01" step="0.01" required></label>
+          <label class="field"><span>Data</span><input id="despesaData" type="date" required></label>
+          <label class="field"><span>Categoria</span><select id="despesaCategoria"><option>Alimentação</option><option>Transporte</option><option>Mercado</option><option>Saúde</option><option>Moradia</option><option>Lazer</option><option>Outros</option></select></label>
+          <label class="field"><span>Foi pago?</span><select id="despesaStatus"><option value="pago">Sim, já paguei</option><option value="pendente">Ainda não</option></select></label>
+        </div>
+        <div class="form-actions"><button class="button button-quiet" type="button" id="cancelarDespesa">Cancelar</button><button class="button button-primary" type="submit">Salvar despesa</button></div>
+      </form>
+      <div class="toolbar"><div class="filter-tabs"><span class="filter-tab active">Histórico</span></div><input class="search-input" id="buscaDespesa" type="search" placeholder="Buscar despesa..."></div>
+      <div id="listaDespesas" class="payment-list"></div>
+    </section>
+
+    <form id="formPagamentoGrupo" class="payment-form floating-form hidden">
+      <div class="form-heading"><div><h3 id="tituloPagamentoGrupo">Novo pagamento</h3><p>Pagamento vinculado ao compromisso.</p></div><button type="button" class="icon-button" id="fecharPagamentoGrupo" aria-label="Fechar">×</button></div>
+        <div class="scan-actions"><button class="button button-quiet" type="button" data-abrir-leitor="grupo">▦ Ler QR Code / código de barras</button><small>Use a câmera para tentar reconhecer os dados do boleto ou Pix.</small></div>
+      <input type="hidden" id="pagamentoGrupoId">
+      <div class="form-grid">
+        <label class="field field-wide"><span>Descrição</span><input id="grupoDescricao" maxlength="80" required></label>
+        <label class="field"><span>Valor (R$)</span><input id="grupoValor" type="number" min="0.01" step="0.01" required></label>
+        <label class="field"><span>Vencimento</span><input id="grupoVencimento" type="date" required></label>
+        <label class="field"><span>Status</span><select id="grupoStatus"><option value="pendente">Pendente</option><option value="pago">Pago</option></select></label>
+      </div>
+      <label class="field field-wide code-field"><span>Código Pix / código de barras (opcional)</span><input id="grupoCodigo" maxlength="300" placeholder="O código lido ficará salvo aqui"></label>
+      <div class="form-actions"><button class="button button-quiet" type="button" id="cancelarPagamentoGrupo">Cancelar</button><button class="button button-primary" type="submit">Salvar</button></div>
+    </form>
+
+    <section id="formMassa" class="content-card mass-panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">CRIAÇÃO DE VÁRIOS REGISTROS</p><h2>Cadastro em massa</h2></div><button class="button button-quiet" id="fecharMassa" type="button">Voltar</button></div>
+      <div class="form-grid">
+        <label class="field field-wide"><span>Descrição</span><input id="massaDescricao" placeholder="Ex.: Parcela do carro" required></label>
+        <label class="field"><span>Valor por pagamento (R$)</span><input id="massaValor" type="number" min="0.01" step="0.01" required></label>
+        <label class="field"><span>Quantidade</span><input id="massaQuantidade" type="number" min="1" max="120" value="12" required></label>
+        <label class="field"><span>Formato</span><select id="massaFormato"><option value="parcelas">Parcelas mensais</option><option value="independentes">Pagamentos independentes</option></select></label>
+        <label class="field"><span>Geração das datas</span><select id="massaDatas"><option value="mensal">Uma data por mês</option><option value="mesma">Todos na mesma data</option></select></label>
+        <label class="field"><span>Data inicial</span><input id="massaDataInicial" type="date" required></label>
+      </div>
+      <p class="section-description" id="massaAjuda">As datas serão geradas mensalmente e poderão ser ajustadas antes de salvar.</p>
+      <div class="preview-toolbar">
+        <div><strong>Prévia opcional</strong><p class="section-description">Você pode salvar direto. Gere a prévia somente se quiser conferir ou ajustar as datas.</p></div>
+        <button class="button button-quiet" id="gerarPrevia" type="button">Gerar prévia</button>
+      </div>
+      <div id="filtrosPrevia" class="preview-filters hidden">
+        <label class="field"><span>Buscar na prévia</span><input id="buscarPrevia" type="search" placeholder="Descrição ou número"></label>
+        <label class="field"><span>Tipo</span><select id="filtroTipoPrevia"><option value="todos">Todos</option><option value="parcela">Parcelas</option><option value="independente">Independentes</option></select></label>
+        <label class="field"><span>De</span><input id="filtroDataInicialPrevia" type="date"></label>
+        <label class="field"><span>Até</span><input id="filtroDataFinalPrevia" type="date"></label>
+      </div>
+      <div id="previaMassa" class="preview-list"></div>
+      <div class="form-actions"><button class="button button-primary" id="salvarMassa" type="button">Salvar pagamentos</button></div>
+    </section>
+
+    </section><!-- /paginaCofre -->
+
+    <section id="paginaMeuCofre" class="page-section hidden">
+      <div class="section-heading page-title"><div><p class="eyebrow">CONTROLE DE ENTRADAS</p><h2>Meu cofre</h2><p class="section-description">Uma área independente para acompanhar rendas, recebimentos e previsões.</p></div></div>
+    <section class="content-card wallet-panel" aria-labelledby="tituloCofre">
+      <div class="section-heading"><div><p class="eyebrow">CONTROLE DE ENTRADAS</p><h2 id="tituloCofre">Meu cofre</h2><p class="section-description">Controle o que entrou e o que ainda está previsto.</p></div></div>
+      <div class="wallet-summary-grid">
+        <article class="wallet-total"><span>Saldo bruto recebido</span><strong id="saldoBruto">R$ 0,00</strong><small>Somente valores recebidos</small></article>
+        <article class="wallet-total wallet-net"><span>Saldo líquido</span><strong id="saldoLiquido">R$ 0,00</strong><small>Recebimentos menos pagamentos já realizados</small></article>
+        <article class="wallet-total"><span>Valores previstos</span><strong id="totalPrevisto">R$ 0,00</strong><small>Não entram no saldo real</small></article>
+      </div>
+      <div class="wallet-breakdown">
+        <span>Fixo recebido: <strong id="totalFixoRecebido">R$ 0,00</strong></span>
+        <span>Alternativo recebido: <strong id="totalAlternativoRecebido">R$ 0,00</strong></span>
+      </div>
+      <div class="wallet-add-action"><button class="button button-primary" id="abrirEntrada" type="button">＋ Adicionar entrada</button></div>
+      <form id="formEntrada" class="payment-form wallet-form hidden">
+        <div class="form-heading"><div><h3 id="tituloEntrada">Adicionar entrada</h3><p>Informe os dados. Se quiser, repita o lançamento nos meses seguintes.</p></div></div>
+        <input type="hidden" id="entradaId">
+        <div class="form-grid">
+          <label class="field field-wide"><span>Descrição</span><input id="entradaDescricao" maxlength="80" placeholder="Ex.: Salário, serviço extra" required></label>
+          <label class="field"><span>Valor (R$)</span><input id="entradaValor" type="number" min="0.01" step="0.01" required></label>
+          <label class="field"><span>Origem</span><select id="entradaTipo"><option value="fixo">Fixo</option><option value="alternativo">Alternativo</option></select></label>
+          <label class="field"><span>Situação</span><select id="entradaSituacao"><option value="recebido">Recebido</option><option value="previsto">Previsto</option></select></label>
+          <label class="field"><span>Data da primeira entrada</span><input id="entradaData" type="date" required></label>
+        </div>
+        <div class="repeat-entry-box">
+          <label class="simulation-check"><input id="repetirEntrada" type="checkbox"><span>Repetir esta entrada mensalmente</span></label>
+          <label class="field repeat-months hidden" id="campoQuantidadeMeses"><span>Quantidade de meses</span><input id="quantidadeMesesEntrada" type="number" min="1" max="120" step="1" value="1"></label>
+          <small>Marque a opção e informe 1 para um único mês, 12 para doze meses, ou a quantidade desejada.</small>
+        </div>
+        <div class="form-actions"><button class="button button-quiet" id="cancelarEntrada" type="button">Cancelar</button><button class="button button-primary" type="submit">Salvar entrada</button></div>
+      </form>
+      <div class="wallet-filters">
+        <label class="field"><span>Filtrar origem</span><select id="filtroTipoEntrada"><option value="todos">Todas</option><option value="fixo">Fixo</option><option value="alternativo">Alternativo</option></select></label>
+        <label class="field"><span>Filtrar situação</span><select id="filtroSituacaoEntrada"><option value="todos">Todas</option><option value="recebido">Recebidos</option><option value="previsto">Previstos</option></select></label>
+      </div>
+      <div class="income-groups">
+        <section class="income-group"><h3>Renda fixa</h3><div id="listaEntradasFixas" class="payment-list"></div></section>
+        <section class="income-group"><h3>Renda alternativa</h3><div id="listaEntradasAlternativas" class="payment-list"></div></section>
+      </div>
+    </section>
+
+    </section>
+
+    <section id="paginaSimulacao" class="page-section hidden">
+      <section class="content-card simulation-panel">
+        <div class="section-heading"><div><p class="eyebrow">PLANEJAMENTO FINANCEIRO</p><h2>Simulação</h2><p class="section-description">Teste decisões e veja o impacto no saldo sem alterar seus registros.</p></div></div>
+        <div class="simulation-controls">
+          <label class="field"><span>Simular até</span><input id="dataSimulacao" type="date"></label>
+          <label class="simulation-check"><input id="incluirAlternativos" type="checkbox" checked><span>Incluir ganhos alternativos previstos</span></label>
+          <button class="button button-primary" id="calcularSimulacao" type="button">Calcular simulação</button>
+        </div>
+        <div class="scenario-box"><div class="scenario-heading"><div><h3>Testar um gasto ou pagamento</h3><p>Inclua cenários temporários para ver como o saldo projetado muda.</p></div></div><div class="scenario-form"><label class="field"><span>Descrição</span><input id="cenarioDescricao" placeholder="Ex.: Comprar um celular"></label><label class="field"><span>Valor (R$)</span><input id="cenarioValor" type="number" min="0.01" step="0.01" placeholder="0,00"></label><button class="button button-quiet" id="adicionarCenario" type="button">＋ Adicionar à simulação</button></div><div id="listaCenarios" class="scenario-list"></div></div>
+        <div class="simulation-results">
+          <article><span>Saldo líquido atual</span><strong id="simSaldoAtual">R$ 0,00</strong></article>
+          <article><span>Entradas previstas</span><strong id="simEntradas">R$ 0,00</strong></article>
+          <article><span>Saídas até a data</span><strong id="simSaidas">R$ 0,00</strong></article>
+          <article class="simulation-final"><span>Saldo projetado</span><strong id="simResultado">R$ 0,00</strong></article>
+        </div>
+        <div id="detalhesSimulacao" class="simulation-details"></div>
+        <p class="simulation-note">A simulação é apenas uma projeção. Ela não altera os valores registrados no Meu Cofre nem marca pagamentos como pagos.</p>
+      </section>
+    </section>
+
+    <section id="paginaRelatorios" class="page-section hidden">
+      <section class="content-card reports-panel"><div class="section-heading"><div><p class="eyebrow">ANÁLISE FINANCEIRA</p><h2>Relatórios e indicadores</h2><p class="section-description">Acompanhe para onde o dinheiro está indo e de onde ele está vindo.</p></div><label class="field report-period"><span>Período</span><select id="periodoRelatorio"><option value="mes">Este mês</option><option value="3">Últimos 3 meses</option><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="todos">Todo o histórico</option></select></label></div>
+        <div class="report-kpis"><article><span>Entradas recebidas</span><strong id="relEntradas">R$ 0,00</strong></article><article><span>Gastos pagos</span><strong id="relSaidas">R$ 0,00</strong></article><article><span>Resultado do período</span><strong id="relResultado">R$ 0,00</strong></article><article><span>Contas em aberto</span><strong id="relAberto">R$ 0,00</strong></article></div>
+        <div class="report-columns"><article class="report-card"><h3>Entradas x saídas por mês</h3><div id="graficoMensal" class="bar-chart"></div></article><article class="report-card"><h3>Gastos por categoria</h3><div id="graficoCategorias" class="category-chart"></div></article></div>
+        <article class="report-card"><h3>Resumo por origem das entradas</h3><div id="relResumoEntradas" class="report-breakdown"></div></article>
+      </section>
+    </section>
+
+    <section id="paginaConfiguracoes" class="page-section hidden">
+      <section class="content-card settings-panel"><p class="eyebrow">PREFERÊNCIAS DO APLICATIVO</p><h2>Configurações</h2><p class="section-description">As configurações gerais serão disponibilizadas nesta área nas próximas etapas.</p></section>
+    </section>
+
+    <section id="leitorModal" class="scanner-modal hidden" role="dialog" aria-modal="true" aria-labelledby="tituloLeitor">
+      <div class="scanner-card">
+        <div class="section-heading"><div><p class="eyebrow">LEITURA PELA CÂMERA</p><h2 id="tituloLeitor">Ler código</h2></div><button class="icon-button" id="fecharLeitor" type="button" aria-label="Fechar leitor">×</button></div>
+        <video id="videoLeitor" playsinline muted></video>
+        <p id="statusLeitor" class="section-description">Aponte a câmera para o QR Code Pix ou código de barras.</p>
+        <label class="field"><span>Ou cole/digite o código manualmente</span><textarea id="codigoManual" rows="3" placeholder="Cole aqui o código Pix ou a linha digitável"></textarea></label>
+        <div class="form-actions"><button class="button button-quiet" id="cancelarLeitor" type="button">Cancelar</button><button class="button button-primary" id="usarCodigoManual" type="button">Usar código</button></div>
+        <small class="scanner-disclaimer">A leitura não realiza nem confirma o pagamento. Confira os dados com o beneficiário antes de salvar.</small>
+      </div>
+    </section>
+    <footer class="app-footer"><span>Seus dados ficam armazenados neste dispositivo.</span><span id="estadoArmazenamento">Preparando armazenamento...</span></footer>
+    <div id="mensagem" class="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

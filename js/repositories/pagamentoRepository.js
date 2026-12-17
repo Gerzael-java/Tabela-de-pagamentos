@@ -20,6 +20,7 @@ class PagamentoRepository {
       vencimento: dados.vencimento,
       status: dados.status || "pendente",
       groupId: dados.groupId || null,
+      codigo: dados.codigo || "",
       tipo: dados.groupId ? "compromisso" : "avulso",
       criadoEm: new Date().toISOString()
     };
@@ -53,7 +54,8 @@ class PagamentoRepository {
       descricao: dados.descricao.trim(),
       valor: Number(dados.valor),
       vencimento: dados.vencimento,
-      status: dados.status
+      status: dados.status,
+      codigo: dados.codigo ?? pagamentos[indice].codigo ?? ""
     };
     await this.salvarTodos(pagamentos);
     return pagamentos[indice];
