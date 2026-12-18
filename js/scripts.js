@@ -435,4 +435,67 @@ $("fecharLeitor").addEventListener("click",fecharLeitor);$("cancelarLeitor").add
 $("usarCodigoManual").addEventListener("click",()=>aplicarCodigoLido($("codigoManual").value));
 $("leitorModal").addEventListener("click",e=>{if(e.target===$("leitorModal"))fecharLeitor();});
 
+
+// Personalização por aba: preferências locais, independentes e sem apagar registros.
+function inicializarPersonalizacao() {
+  const alvos = [
+    ...document.querySelectorAll('.page-section'),
+    ...document.querySelectorAll('.area-panel')
+  ];
+  const chave = (el, index) => el.id || `${(el.dataset.widgetLabel || 'informacao').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')}-${index}`;
+  document.querySelectorAll('[data-recolhivel]').forEach(el => {
+    if (el.closest('details.compact-details')) return;
+    const details = document.createElement('details');
+    details.className = 'compact-details';
+    const summary = document.createElement('summary');
+    summary.textContent = el.dataset.recolhivelTitulo || 'Ver mais informações';
+    const content = document.createElement('div');
+    content.className = 'details-content';
+    el.parentNode.insertBefore(details, el);
+    details.append(summary, content);
+    content.appendChild(el);
+  });
+  alvos.forEach((alvo, index) => {
+    const itens = [...alvo.querySelectorAll('[data-personalizavel]')].filter(item => alvo.classList.contains('area-panel') || !item.closest('.area-panel'));
+    const toolbar = document.createElement('div');
+    toolbar.className = 'page-customize-header';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'button button-quiet';
+    btn.textContent = 'Personalizar';
+    btn.setAttribute('aria-expanded','false');
+    const panel = document.createElement('section');
+    panel.className = 'customize-panel hidden';
+    panel.innerHTML = '<h3>Personalizar esta aba</h3><p>Escolha o que deseja deixar visível. Seus registros não serão apagados.</p>';
+    const options = document.createElement('div'); options.className = 'customize-options';
+    const pageKey = alvo.id || `area-${index}`;
+    itens.forEach((item, i) => {
+      const id = chave(item, i);
+      const prefKey = `meusPagamentos:visibilidade:${pageKey}:${id}`;
+      const salvo = localStorage.getItem(prefKey);
+      const visivel = salvo !== 'false';
+      item.classList.toggle('personalizado-oculto', !visivel);
+      const label = document.createElement('label');
+      const check = document.createElement('input'); check.type='checkbox'; check.checked=visivel;
+      const texto = document.createElement('span'); texto.textContent=item.dataset.widgetLabel || `Informação ${i+1}`;
+      check.addEventListener('change', () => {
+        item.classList.toggle('personalizado-oculto', !check.checked);
+        localStorage.setItem(prefKey, String(check.checked));
+      });
+      label.append(check,texto); options.append(label);
+    });
+    panel.append(options);
+    btn.addEventListener('click', () => {
+      const abrir = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !abrir);
+      btn.setAttribute('aria-expanded',String(abrir));
+    });
+    toolbar.append(btn);
+    const primeiro = alvo.firstElementChild;
+    if (primeiro) alvo.insertBefore(toolbar, primeiro); else alvo.append(toolbar);
+    alvo.insertBefore(panel, toolbar.nextSibling);
+  });
+}
+
+
+inicializarPersonalizacao();
 carregar();

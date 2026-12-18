@@ -31,7 +31,7 @@
     </aside>
 
     <section id="paginaCofre" class="page-section">
-    <section class="summary-grid" aria-label="Resumo financeiro">
+    <section class="summary-grid" data-personalizavel data-widget-label="Resumo rápido" aria-label="Resumo financeiro">
       <article class="summary-card summary-total">
         <span class="summary-label">Total registrado</span>
         <strong id="totalGeral">R$ 0,00</strong>
@@ -53,15 +53,15 @@
         <span class="summary-note">Cotidiano</span>
       </article>
     </section>
-    <section class="dashboard-insights">
+    <section class="dashboard-insights" data-personalizavel data-widget-label="Indicadores da visão geral" data-recolhivel data-recolhivel-titulo="Indicadores da visão geral">
       <div class="insight-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Visão do seu dinheiro</h2><p class="section-description">Indicadores rápidos para entender entradas, saídas e compromissos.</p></div><button class="button button-quiet" type="button" data-page="relatorios">Ver relatórios</button></div>
-      <div class="insight-grid">
+      <div class="insight-grid" data-personalizavel data-widget-label="Indicadores detalhados">
         <article class="insight-card"><span>Entradas recebidas</span><strong id="dashEntradas">R$ 0,00</strong><small>Dinheiro que já entrou</small></article>
         <article class="insight-card"><span>Saídas pagas</span><strong id="dashSaidas">R$ 0,00</strong><small>Pagamentos e despesas quitados</small></article>
         <article class="insight-card"><span>Próximos vencimentos</span><strong id="dashProximos">R$ 0,00</strong><small id="dashQtdProximos">Próximos 7 dias</small></article>
         <article class="insight-card"><span>Entradas previstas</span><strong id="dashPrevistas">R$ 0,00</strong><small>Recebimentos futuros cadastrados</small></article>
       </div>
-      <div class="dashboard-lower"><article class="mini-panel"><h3>Próximos compromissos</h3><div id="dashListaVencimentos" class="compact-list"></div></article><article class="mini-panel"><h3>Resumo do mês</h3><div id="dashResumoMes" class="month-summary"></div></article></div>
+      <div class="dashboard-lower" data-recolhivel data-recolhivel-titulo="Próximos compromissos e resumo do mês"><article class="mini-panel"><h3>Próximos compromissos</h3><div id="dashListaVencimentos" class="compact-list"></div></article><article class="mini-panel"><h3>Resumo do mês</h3><div id="dashResumoMes" class="month-summary"></div></article></div>
     </section>
 
 
@@ -86,7 +86,7 @@
         <div class="form-actions"><button class="button button-quiet" type="button" id="cancelarGrupo">Cancelar</button><button class="button button-primary" type="submit">Salvar grupo</button></div>
       </form>
 
-      <div id="listaGrupos" class="group-grid"></div>
+      <div id="listaGrupos" class="group-grid" data-personalizavel data-widget-label="Lista de compromissos"></div>
 
       <section id="painelGrupo" class="subpanel hidden">
         <div class="section-heading">
@@ -129,8 +129,8 @@
         <label class="field field-wide code-field"><span>Código Pix / código de barras (opcional)</span><input id="avulsoCodigo" maxlength="300" placeholder="O código lido ficará salvo aqui"></label>
         <div class="form-actions"><button class="button button-quiet" type="button" id="cancelarAvulso">Cancelar</button><button class="button button-primary" type="submit">Salvar pagamento</button></div>
       </form>
-      <div class="toolbar"><div class="filter-tabs" id="filtrosAvulsos"><button class="filter-tab active" data-filtro-avulso="todos" type="button">Todos</button><button class="filter-tab" data-filtro-avulso="pendente" type="button">Pendentes</button><button class="filter-tab" data-filtro-avulso="vencido" type="button">Vencidos</button><button class="filter-tab" data-filtro-avulso="pago" type="button">Pagos</button></div><input class="search-input" id="buscaAvulso" type="search" placeholder="Buscar pagamento..."></div>
-      <div id="listaAvulsos" class="payment-list"></div>
+      <div class="toolbar" data-personalizavel data-widget-label="Filtros e busca de pagamentos"><div class="filter-tabs" id="filtrosAvulsos"><button class="filter-tab active" data-filtro-avulso="todos" type="button">Todos</button><button class="filter-tab" data-filtro-avulso="pendente" type="button">Pendentes</button><button class="filter-tab" data-filtro-avulso="vencido" type="button">Vencidos</button><button class="filter-tab" data-filtro-avulso="pago" type="button">Pagos</button></div><input class="search-input" id="buscaAvulso" type="search" placeholder="Buscar pagamento..."></div>
+      <div id="listaAvulsos" class="payment-list" data-personalizavel data-widget-label="Lista de pagamentos"></div>
     </section>
 
     <section class="content-card area-panel hidden" id="areaCotidiano">
@@ -150,8 +150,8 @@
         </div>
         <div class="form-actions"><button class="button button-quiet" type="button" id="cancelarDespesa">Cancelar</button><button class="button button-primary" type="submit">Salvar despesa</button></div>
       </form>
-      <div class="toolbar"><div class="filter-tabs"><span class="filter-tab active">Histórico</span></div><input class="search-input" id="buscaDespesa" type="search" placeholder="Buscar despesa..."></div>
-      <div id="listaDespesas" class="payment-list"></div>
+      <div class="toolbar" data-personalizavel data-widget-label="Busca do histórico"><div class="filter-tabs"><span class="filter-tab active">Histórico</span></div><input class="search-input" id="buscaDespesa" type="search" placeholder="Buscar despesa..."></div>
+      <div id="listaDespesas" class="payment-list" data-personalizavel data-widget-label="Histórico de despesas"></div>
     </section>
 
     <form id="formPagamentoGrupo" class="payment-form floating-form hidden">
@@ -199,16 +199,16 @@
       <div class="section-heading page-title"><div><p class="eyebrow">CONTROLE DE ENTRADAS</p><h2>Meu cofre</h2><p class="section-description">Uma área independente para acompanhar rendas, recebimentos e previsões.</p></div></div>
     <section class="content-card wallet-panel" aria-labelledby="tituloCofre">
       <div class="section-heading"><div><p class="eyebrow">CONTROLE DE ENTRADAS</p><h2 id="tituloCofre">Meu cofre</h2><p class="section-description">Controle o que entrou e o que ainda está previsto.</p></div></div>
-      <div class="wallet-summary-grid">
+      <div class="wallet-summary-grid" data-personalizavel data-widget-label="Resumo do cofre">
         <article class="wallet-total"><span>Saldo bruto recebido</span><strong id="saldoBruto">R$ 0,00</strong><small>Somente valores recebidos</small></article>
         <article class="wallet-total wallet-net"><span>Saldo líquido</span><strong id="saldoLiquido">R$ 0,00</strong><small>Recebimentos menos pagamentos já realizados</small></article>
         <article class="wallet-total"><span>Valores previstos</span><strong id="totalPrevisto">R$ 0,00</strong><small>Não entram no saldo real</small></article>
       </div>
-      <div class="wallet-breakdown">
+      <div class="wallet-breakdown" data-personalizavel data-widget-label="Separação de renda fixa e alternativa" data-recolhivel data-recolhivel-titulo="Detalhes por tipo de renda">
         <span>Fixo recebido: <strong id="totalFixoRecebido">R$ 0,00</strong></span>
         <span>Alternativo recebido: <strong id="totalAlternativoRecebido">R$ 0,00</strong></span>
       </div>
-      <div class="wallet-add-action"><button class="button button-primary" id="abrirEntrada" type="button">＋ Adicionar entrada</button></div>
+      <div class="wallet-add-action" data-personalizavel data-widget-label="Adicionar entrada"><button class="button button-primary" id="abrirEntrada" type="button">＋ Adicionar entrada</button></div>
       <form id="formEntrada" class="payment-form wallet-form hidden">
         <div class="form-heading"><div><h3 id="tituloEntrada">Adicionar entrada</h3><p>Informe os dados. Se quiser, repita o lançamento nos meses seguintes.</p></div></div>
         <input type="hidden" id="entradaId">
@@ -226,11 +226,11 @@
         </div>
         <div class="form-actions"><button class="button button-quiet" id="cancelarEntrada" type="button">Cancelar</button><button class="button button-primary" type="submit">Salvar entrada</button></div>
       </form>
-      <div class="wallet-filters">
+      <div class="wallet-filters" data-personalizavel data-widget-label="Filtros de entradas" data-recolhivel data-recolhivel-titulo="Filtros das entradas">
         <label class="field"><span>Filtrar origem</span><select id="filtroTipoEntrada"><option value="todos">Todas</option><option value="fixo">Fixo</option><option value="alternativo">Alternativo</option></select></label>
         <label class="field"><span>Filtrar situação</span><select id="filtroSituacaoEntrada"><option value="todos">Todas</option><option value="recebido">Recebidos</option><option value="previsto">Previstos</option></select></label>
       </div>
-      <div class="income-groups">
+      <div class="income-groups" data-personalizavel data-widget-label="Lista de entradas" data-recolhivel data-recolhivel-titulo="Histórico de entradas">
         <section class="income-group"><h3>Renda fixa</h3><div id="listaEntradasFixas" class="payment-list"></div></section>
         <section class="income-group"><h3>Renda alternativa</h3><div id="listaEntradasAlternativas" class="payment-list"></div></section>
       </div>
@@ -241,28 +241,28 @@
     <section id="paginaSimulacao" class="page-section hidden">
       <section class="content-card simulation-panel">
         <div class="section-heading"><div><p class="eyebrow">PLANEJAMENTO FINANCEIRO</p><h2>Simulação</h2><p class="section-description">Teste decisões e veja o impacto no saldo sem alterar seus registros.</p></div></div>
-        <div class="simulation-controls">
+        <div class="simulation-controls" data-personalizavel data-widget-label="Controles da simulação">
           <label class="field"><span>Simular até</span><input id="dataSimulacao" type="date"></label>
           <label class="simulation-check"><input id="incluirAlternativos" type="checkbox" checked><span>Incluir ganhos alternativos previstos</span></label>
           <button class="button button-primary" id="calcularSimulacao" type="button">Calcular simulação</button>
         </div>
-        <div class="scenario-box"><div class="scenario-heading"><div><h3>Testar um gasto ou pagamento</h3><p>Inclua cenários temporários para ver como o saldo projetado muda.</p></div></div><div class="scenario-form"><label class="field"><span>Descrição</span><input id="cenarioDescricao" placeholder="Ex.: Comprar um celular"></label><label class="field"><span>Valor (R$)</span><input id="cenarioValor" type="number" min="0.01" step="0.01" placeholder="0,00"></label><button class="button button-quiet" id="adicionarCenario" type="button">＋ Adicionar à simulação</button></div><div id="listaCenarios" class="scenario-list"></div></div>
-        <div class="simulation-results">
+        <div class="scenario-box" data-personalizavel data-widget-label="Cenários adicionais" data-recolhivel data-recolhivel-titulo="Adicionar gastos hipotéticos"><div class="scenario-heading"><div><h3>Testar um gasto ou pagamento</h3><p>Inclua cenários temporários para ver como o saldo projetado muda.</p></div></div><div class="scenario-form"><label class="field"><span>Descrição</span><input id="cenarioDescricao" placeholder="Ex.: Comprar um celular"></label><label class="field"><span>Valor (R$)</span><input id="cenarioValor" type="number" min="0.01" step="0.01" placeholder="0,00"></label><button class="button button-quiet" id="adicionarCenario" type="button">＋ Adicionar à simulação</button></div><div id="listaCenarios" class="scenario-list"></div></div>
+        <div class="simulation-results" data-personalizavel data-widget-label="Resultado da simulação">
           <article><span>Saldo líquido atual</span><strong id="simSaldoAtual">R$ 0,00</strong></article>
           <article><span>Entradas previstas</span><strong id="simEntradas">R$ 0,00</strong></article>
           <article><span>Saídas até a data</span><strong id="simSaidas">R$ 0,00</strong></article>
           <article class="simulation-final"><span>Saldo projetado</span><strong id="simResultado">R$ 0,00</strong></article>
         </div>
-        <div id="detalhesSimulacao" class="simulation-details"></div>
+        <div id="detalhesSimulacao" class="simulation-details" data-personalizavel data-widget-label="Detalhes da projeção" data-recolhivel data-recolhivel-titulo="Detalhes da projeção"></div>
         <p class="simulation-note">A simulação é apenas uma projeção. Ela não altera os valores registrados no Meu Cofre nem marca pagamentos como pagos.</p>
       </section>
     </section>
 
     <section id="paginaRelatorios" class="page-section hidden">
       <section class="content-card reports-panel"><div class="section-heading"><div><p class="eyebrow">ANÁLISE FINANCEIRA</p><h2>Relatórios e indicadores</h2><p class="section-description">Acompanhe para onde o dinheiro está indo e de onde ele está vindo.</p></div><label class="field report-period"><span>Período</span><select id="periodoRelatorio"><option value="mes">Este mês</option><option value="3">Últimos 3 meses</option><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="todos">Todo o histórico</option></select></label></div>
-        <div class="report-kpis"><article><span>Entradas recebidas</span><strong id="relEntradas">R$ 0,00</strong></article><article><span>Gastos pagos</span><strong id="relSaidas">R$ 0,00</strong></article><article><span>Resultado do período</span><strong id="relResultado">R$ 0,00</strong></article><article><span>Contas em aberto</span><strong id="relAberto">R$ 0,00</strong></article></div>
-        <div class="report-columns"><article class="report-card"><h3>Entradas x saídas por mês</h3><div id="graficoMensal" class="bar-chart"></div></article><article class="report-card"><h3>Gastos por categoria</h3><div id="graficoCategorias" class="category-chart"></div></article></div>
-        <article class="report-card"><h3>Resumo por origem das entradas</h3><div id="relResumoEntradas" class="report-breakdown"></div></article>
+        <div class="report-kpis" data-personalizavel data-widget-label="Indicadores principais"><article><span>Entradas recebidas</span><strong id="relEntradas">R$ 0,00</strong></article><article><span>Gastos pagos</span><strong id="relSaidas">R$ 0,00</strong></article><article><span>Resultado do período</span><strong id="relResultado">R$ 0,00</strong></article><article><span>Contas em aberto</span><strong id="relAberto">R$ 0,00</strong></article></div>
+        <div class="report-columns" data-personalizavel data-widget-label="Gráficos e categorias" data-recolhivel data-recolhivel-titulo="Gráficos e gastos por categoria"><article class="report-card"><h3>Entradas x saídas por mês</h3><div id="graficoMensal" class="bar-chart"></div></article><article class="report-card"><h3>Gastos por categoria</h3><div id="graficoCategorias" class="category-chart"></div></article></div>
+        <article class="report-card" data-personalizavel data-widget-label="Resumo por origem das entradas" data-recolhivel data-recolhivel-titulo="Resumo por origem das entradas"><h3>Resumo por origem das entradas</h3><div id="relResumoEntradas" class="report-breakdown"></div></article>
       </section>
     </section>
 
